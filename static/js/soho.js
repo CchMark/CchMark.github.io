@@ -31,7 +31,8 @@
           const url = btn.getAttribute('data-url') || window.location.href;
           const text = btn.getAttribute('data-text') || document.title;
           const shareUrl = shareServices[className](url, text);
-          window.open(shareUrl, '_blank').focus();
+          const popup = window.open(shareUrl, '_blank', 'noopener,noreferrer');
+          if (popup) popup.focus();
         });
       });
     });

@@ -1,53 +1,27 @@
 {{/* 
-  安全標頭 - 包含 CSP、HSTS、COOP、XFO 等安全設定
+  安全標頭（僅保留在 HTML <meta> 中實際有效的標頭：CSP 與 Referrer-Policy）
+  註：HSTS、X-Content-Type-Options、Permissions-Policy、frame-ancestors 必須由 HTTP Response Header 傳送，
+  在 HTML <meta> 內會被瀏覽器忽略，因此不在此重複宣告以免造成錯誤的安全感。
 */}}
+{{- $csp := slice
+  "default-src 'self'"
+  "script-src 'self' https://giscus.app"
+  "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://giscus.app"
+  "font-src 'self' https://fonts.gstatic.com"
+  "img-src 'self' data: https:"
+  "connect-src 'self' https://giscus.app https://api.github.com"
+  "frame-src 'self' https://giscus.app"
+  "media-src 'self'"
+  "object-src 'none'"
+  "base-uri 'self'"
+  "form-action 'self'"
+-}}
+{{- if not hugo.IsServer -}}
+  {{- $csp = $csp | append "upgrade-insecure-requests" -}}
+{{- end -}}
 
-<!-- 內容安全政策 (CSP) - 生產環境優化設定 -->
-<meta http-equiv="Content-Security-Policy" content="
-  default-src 'self';
-  script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdnjs.cloudflare.com https://giscus.app https://busuanzi.ibruce.info;
-  style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com https://giscus.app;
-  font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com;
-  img-src 'self' data: https:;
-  connect-src 'self' https://giscus.app https://api.github.com https://busuanzi.ibruce.info;
-  frame-src 'self' https://giscus.app;
-  media-src 'self';
-  object-src 'none';
-  base-uri 'self';
-  form-action 'self';
-  {{ if not hugo.IsServer -}}
-  upgrade-insecure-requests;
-  {{- end }}
-">
-
-<!-- 嚴格傳輸安全 (HSTS) -->
-<meta http-equiv="Strict-Transport-Security" content="max-age=31536000; includeSubDomains; preload">
-
-<!-- 內容類型選項 -->
-<meta http-equiv="X-Content-Type-Options" content="nosniff">
-
-<!-- XSS 保護 -->
-<meta http-equiv="X-XSS-Protection" content="1; mode=block">
+<!-- 內容安全政策 (CSP) - 嚴格 script-src（已移除 unsafe-inline / unsafe-eval 與未使用之第三方網域） -->
+<meta http-equiv="Content-Security-Policy" content="{{ delimit $csp "; " }};">
 
 <!-- 引用者政策 -->
 <meta name="referrer" content="strict-origin-when-cross-origin">
-
-<!-- 權限政策 -->
-<meta http-equiv="Permissions-Policy" content="
-  camera=(),
-  microphone=(),
-  geolocation=(),
-  payment=(),
-  usb=(),
-  magnetometer=(),
-  gyroscope=(),
-  accelerometer=(),
-  ambient-light-sensor=(),
-  autoplay=(),
-  battery=(),
-  display-capture=(),
-  document-domain=(),
-  encrypted-media=(),
-  fullscreen=(self),
-  picture-in-picture=()
-">

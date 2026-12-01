@@ -27,8 +27,8 @@ relativeURLs = false
   [security.funcs]
     getenv = ['^HUGO_']
   [security.http]
-    methods = ['(?i)GET|POST']
-    urls = ['.*']
+    methods = ['(?i)GET']
+    urls = ['^https://']
 
 # 圖片處理優化
 [imaging]
@@ -139,7 +139,7 @@ series = "series"
 [markup]
   [markup.goldmark]
     [markup.goldmark.renderer]
-      unsafe = true
+      unsafe = false
   [markup.highlight]
   codeFences = true
   guessSyntax = false

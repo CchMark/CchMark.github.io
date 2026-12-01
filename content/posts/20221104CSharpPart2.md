@@ -25,15 +25,16 @@ C# 中 IEnumerable 和 List 的主要區別在於 IEnumerable 是一個介面，
 - 當只需要枚舉一次時，IEnumerable 效率更高、速度更快。但如需要多次枚舉時，List 效率更高，因為它已經將所有資料都保存在記憶體中。
 
 ## 介面和實例
-IEnumerator 介面定義編譯器如何一次訪問一個集合中的元素（枚舉）。IEnumerable 在內部使用 IEnumerator 並且是枚舉集合內容的推薦方式。<br>
-另一方面，List 在內部使用 IList，一個非泛型接口。<br>
-IList 允許更直接地操作列表的內容，並且是操作列表的推薦方式。<br>
+IEnumerator 介面定義編譯器如何一次訪問一個集合中的元素（枚舉）。IEnumerable 在內部使用 IEnumerator 並且是枚舉集合內容的推薦方式。\
+另一方面，List 在內部使用 IList，一個非泛型接口。\
+IList 允許更直接地操作列表的內容，並且是操作列表的推薦方式。\
 IEnumerable 和 IList 的區別在於 IEnumerable 只提供了一種枚舉列表內容的方法，而 IList 提供了一種操作列表本身的方法。
 
 ## 設計方法時應該使用 List 還是 IEnumerable？
 
 - 如果我只需要像迭代這樣的集合的基本功能，請使用 IEnumerable。如果我需要對集合進行更多元的操作，請使用 IList、ICollection。
- -  在 C# 中設計方法時，最好使用介面而不是實例化，因為它提供了最大的靈活性。<br>例如，如果我們的方法接受 IEnumerable 作為參數，那麼調用者可以傳入 List、 Array、Dictionary或任何實現 IEnumerable 的集合。
+- 在 C# 中設計方法時，最好使用介面而不是實例化，因為它提供了最大的靈活性。\
+  例如，如果我們的方法接受 IEnumerable 作為參數，那麼調用者可以傳入 List、 Array、Dictionary或任何實現 IEnumerable 的集合。
 
 ## IEnumerable 比 List 快嗎？
 

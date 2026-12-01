@@ -3,30 +3,34 @@ name: HUGO_DEPLOY
 on:
   push:
     branches:
-      - master  # 當master分支有push操作時
+      - master  # 當 master 分支有 push 操作時
+
+permissions:
+  contents: read
 
 jobs:
   deploy:
     runs-on: ubuntu-22.04
+    permissions:
+      contents: write  # 僅授予此 Job 推送至 gh-pages 分支所需之最小權限
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0
         with:
-          submodules: recursive  # 找尋Hugo主題(true OR recursive)
-          fetch-depth: 0    # Fetch all history for .GitInfo and .Lastmod
+          submodules: recursive  # 找尋 Hugo 主題 (true OR recursive)
+          fetch-depth: 0         # Fetch all history for .GitInfo and .Lastmod
 
       - name: Setup Hugo
-        uses: peaceiris/actions-hugo@v3
+        uses: peaceiris/actions-hugo@d1c81a15d4e6dca7086a17b9c2565cb70fd576bf  # v3.3.0
         with:
-          hugo-version: '0.163.2' # hugo 版本
-          extended: true  # 如果是使用extended版本的務必取消註解。
+          hugo-version: '0.163.2'  # hugo 版本
+          extended: true           # 使用 extended 版本
 
       - name: Build
         run: hugo --minify
 
       - name: Deploy
-        uses: peaceiris/actions-gh-pages@v4
+        uses: peaceiris/actions-gh-pages@84c30a85c19949d7eee79c4ff27748b70285e453  # v4.1.0
         with:
-          github_token: ${{ secrets.HUGO_DEPLOY_TOKEN }}
-          PUBLISH_BRANCH: gh-pages  # 推送到 gh-pages 分支
-          PUBLISH_DIR: ./public     # hugo 生成的目錄
-          commit_message: ${{ github.event.head_commit.message }}
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_branch: gh-pages  # 推送到 gh-pages 分支
+          publish_dir: ./public     # hugo 生成的目錄

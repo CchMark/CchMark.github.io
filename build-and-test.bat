@@ -40,16 +40,16 @@ if %errorlevel% neq 0 (
 )
 
 echo 4. Verifying build output...
-if exist "public\.htaccess" (
-    echo [OK] .htaccess generated.
-) else (
-    echo [Warning] .htaccess not found.
-)
-
 if exist "public\sw.js" (
     echo [OK] Service Worker generated.
 ) else (
     echo [Warning] Service Worker not found.
+)
+
+if exist "public\js\site-init.js" (
+    echo [OK] site-init.js generated.
+) else (
+    echo [Warning] site-init.js not found.
 )
 
 echo 5. Checking for non-HTTPS resources...

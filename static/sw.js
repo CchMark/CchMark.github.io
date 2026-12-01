@@ -1,13 +1,13 @@
-// Service Worker - 快取與效能優化 v3.0
-const CACHE_NAME = 'the-mark-chang-life-v3';
-const RUNTIME_CACHE = 'runtime-cache-v3';
+// Service Worker - 快取與效能優化 v4.0
+const CACHE_NAME = 'the-mark-chang-life-v4';
+const RUNTIME_CACHE = 'runtime-cache-v4';
 
 // 預快取資源清單
 const urlsToCache = [
   '/',
   '/css/responsive-images.css',
+  '/js/site-init.js',
   '/js/performance.js',
-  '/js/analytics.js',
   '/favicon.png',
   '/apple-touch-icon-144-precomposed.png'
 ];
@@ -271,7 +271,7 @@ function createOfflineResponse() {
         <div class="offline-icon">📡</div>
         <h1>目前無法連接網路</h1>
         <p>您正在離線瀏覽 Mark Chang 的生活。<br>請檢查網路連接後重新載入頁面。</p>
-        <button class="retry-btn" onclick="window.location.reload()">重新載入</button>
+        <a class="retry-btn" href="" style="display:inline-block;text-decoration:none;">重新載入</a>
       </div>
     </body>
     </html>`,

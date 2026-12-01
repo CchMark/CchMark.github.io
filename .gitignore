@@ -1,0 +1,19 @@
+# Hugo 建置產物與暫存檔
+/public/
+/resources/
+.hugo_build.lock
+
+# 敏感環境變數與憑證／金鑰檔案
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+credentials.json
+secrets.*
+
+# 系統與日誌檔
+.DS_Store
+Thumbs.db
+*.log
