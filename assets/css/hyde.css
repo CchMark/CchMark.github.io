@@ -1160,6 +1160,24 @@ tbody tr:nth-child(even) th {
   color: #595959;
 }
 
+/* 確保文章內文中的連結有底線區別，不單純依賴顏色 (WCAG link-in-text-block) */
+.post p a,
+.post li a:not(.tag-link) {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* 提高 Monokai 程式碼區塊低對比度語法色（註解與桃紅關鍵字），符合 WCAG AA >= 4.5:1 */
+.highlight span[style*="color:#75715e"],
+.highlight span[style*="color: #75715e"] {
+  color: #b8b39e !important;
+}
+
+.highlight span[style*="color:#f92672"],
+.highlight span[style*="color: #f92672"] {
+  color: #ff6b9d !important;
+}
+
 [data-theme="dark"] h1,
 [data-theme="dark"] h2,
 [data-theme="dark"] h3,

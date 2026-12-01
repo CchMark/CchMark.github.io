@@ -21,7 +21,7 @@
   <!-- 預載入 LCP 頭像圖片（WebP 優化版） -->
   {{ with .Site.Params.profilePicture -}}
     {{ with resources.Get . -}}
-      {{ $avatarWebp := .Resize "360x webp q82" -}}
+      {{ $avatarWebp := .Resize "240x webp q75" -}}
       <link rel="preload" as="image" href="{{ $avatarWebp.RelPermalink }}" type="image/webp" fetchpriority="high">
     {{- end }}
   {{- end }}
@@ -52,10 +52,10 @@
   <link rel="stylesheet" href="{{ . | relURL }}">
   {{- end}}
 
-  <!-- Google Fonts - 非阻斷載入（由外部 site-init.js 切換為 all，符合嚴格 CSP） -->
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;700&family=Roboto:wght@400;700&display=swap" media="print" data-async-css>
+  <!-- Google Fonts - 非阻斷載入（display=optional 避免版面偏移 CLS，符合嚴格 CSP） -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;700&family=Roboto:wght@400;700&display=optional" media="print" data-async-css>
   <noscript>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;700&family=Roboto:wght@400;700&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;700&family=Roboto:wght@400;700&display=optional">
   </noscript>
 
   <link rel="apple-touch-icon-precomposed"

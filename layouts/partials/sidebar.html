@@ -12,14 +12,14 @@
         <div class="author-image">
           <a href="{{ $.Site.BaseURL }}" aria-label="{{ $.Site.Title }} Home">
             {{ with resources.Get . }}
-              {{ $webp := .Resize "360x webp q82" }}
-              {{ $jpg := .Resize "360x jpg q82" }}
+              {{ $webp := .Resize "240x webp q75" }}
+              {{ $jpg := .Resize "240x jpg q75" }}
               <picture>
                 <source srcset="{{ $webp.RelPermalink }}" type="image/webp">
                 <img src="{{ $jpg.RelPermalink }}" class="img-circle img-headshot center" alt="Profile Picture" width="{{ $jpg.Width }}" height="{{ $jpg.Height }}" fetchpriority="high" decoding="async">
               </picture>
             {{ else }}
-              <img src="{{ . | relURL }}" class="img-circle img-headshot center" alt="Profile Picture" width="360" height="360" fetchpriority="high" decoding="async">
+              <img src="{{ . | relURL }}" class="img-circle img-headshot center" alt="Profile Picture" width="240" height="240" fetchpriority="high" decoding="async">
             {{ end }}
           </a>
         </div>
