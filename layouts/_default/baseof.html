@@ -18,19 +18,11 @@
 
   {{ partial "seo.html" . }}
 
-  <!-- 預載入 LCP 頭像圖片（WebP 優化版） -->
-  {{ with .Site.Params.profilePicture -}}
-    {{ with resources.Get . -}}
-      {{ $avatarWebp := .Resize "240x webp q75" -}}
-      <link rel="preload" as="image" href="{{ $avatarWebp.RelPermalink }}" type="image/webp" fetchpriority="high">
-    {{- end }}
-  {{- end }}
-
   <!-- 預載入字體 DNS -->
   <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-  <!-- Hugo Pipes 合併並壓縮所有站內 CSS，內聯載入以完全消除阻斷算繪請求與版面偏移 (CLS) -->
+  <!-- Hugo Pipes 合併並壓縮所有站內 CSS（含列印樣式），內聯載入以完全消除阻斷算繪請求 -->
   {{- $cssFiles := slice
     (resources.Get "css/poole.css")
     (resources.Get "css/hyde.css")
@@ -40,11 +32,6 @@
   -}}
   {{- $bundledCss := $cssFiles | resources.Concat "css/bundle.css" | minify -}}
   <style>{{ $bundledCss.Content | safeCSS }}</style>
-
-  <link type="text/css"
-        rel="stylesheet"
-        href="{{ `css/print.css` | relURL }}"
-        media="print">
 
   {{ partial "theme-color.html" . }}
 
@@ -78,11 +65,15 @@
 
   {{ partial "footer.html" . }}
 
-  <!-- 外部延遲載入 JavaScript（符合嚴格 CSP，無 inline script） -->
-  <script defer src="{{ `js/site-init.js` | relURL }}"></script>
-  <script defer src="{{ `js/performance.js` | relURL }}"></script>
-  <script defer src="{{ `js/soho.js` | relURL }}"></script>
-  <script defer src="{{ `js/theme-toggle.js` | relURL }}"></script>
+  <!-- Hugo Pipes 合併壓縮所有外部 JavaScript 為單一檔案（符合嚴格 CSP，無 inline script） -->
+  {{- $jsFiles := slice
+    (resources.Get "js/site-init.js")
+    (resources.Get "js/performance.js")
+    (resources.Get "js/soho.js")
+    (resources.Get "js/theme-toggle.js")
+  -}}
+  {{- $bundledJs := $jsFiles | resources.Concat "js/bundle.js" | minify | fingerprint -}}
+  <script defer src="{{ $bundledJs.RelPermalink }}"></script>
 
   {{ range $.Site.Params.customJs -}}
   <script defer src="{{ . | relURL }}"></script>

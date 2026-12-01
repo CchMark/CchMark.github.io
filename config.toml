@@ -7,8 +7,10 @@ DefaultContentLanguage = "en"
 enableInlineShortcodes = true
 summarylength = 10
 enableEmoji = true
-paginate = 5
 ignoreErrors = ["error-remote-getjson"]
+
+[pagination]
+  pagerSize = 5
 # Disqus 留言板
 # disqusShortname = "https-cchmark-github-io-1"
 

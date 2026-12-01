@@ -46,10 +46,10 @@ if exist "public\sw.js" (
     echo [Warning] Service Worker not found.
 )
 
-if exist "public\js\site-init.js" (
-    echo [OK] site-init.js generated.
+if exist "public\js\bundle.*.js" (
+    echo [OK] Bundled JS generated.
 ) else (
-    echo [Warning] site-init.js not found.
+    echo [Warning] Bundled JS not found.
 )
 
 echo 5. Checking for non-HTTPS resources...

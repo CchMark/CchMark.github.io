@@ -29,7 +29,7 @@ for %%f in (assets\css\*.css static\css\*.css) do (
 )
 
 echo 2. Checking JavaScript files...
-for %%f in (static\js\*.js) do (
+for %%f in (assets\js\*.js static\js\*.js) do (
     echo Checking: %%f
     findstr /i "console.log console.error debugger" "%%f" >nul 2>&1
     if %errorlevel% equ 0 (
