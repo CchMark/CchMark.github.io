@@ -29,7 +29,7 @@
         const isDark = currentTheme === 'dark' || 
             (currentTheme === 'auto' && window.matchMedia('(prefers-color-scheme: dark)').matches);
         
-        button.innerHTML = isDark ? '☀️' : '🌙';
+        button.textContent = isDark ? '☀️' : '🌙';
         button.title = isDark ? '切換到淺色模式' : '切換到深色模式';
     }
 
@@ -57,7 +57,11 @@
     // 監聽系統主題變化
     function watchSystemTheme() {
         const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
-        mediaQuery.addListener(updateToggleButton);
+        if (typeof mediaQuery.addEventListener === 'function') {
+            mediaQuery.addEventListener('change', updateToggleButton);
+        } else if (typeof mediaQuery.addListener === 'function') {
+            mediaQuery.addListener(updateToggleButton);
+        }
     }
 
     // 初始化
