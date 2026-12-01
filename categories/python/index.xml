@@ -24,6 +24,4 @@ while 1:
 &lt;h2 id="1selenium-安裝"&gt;1.Selenium 安裝&lt;/h2&gt;
 &lt;p&gt;在python裡執行以下程式碼，即可安裝Selenium套件。
 &lt;code&gt;pip install selenium&lt;/code&gt;&lt;/p&gt;</description></item><item><title>20220704Python_learning</title><link>https://cchmark.github.io/posts/20220704python_learning/</link><pubDate>Mon, 04 Jul 2022 10:36:37 +0800</pubDate><guid>https://cchmark.github.io/posts/20220704python_learning/</guid><description>&lt;p&gt;#上班逛到鐵人賽文章發現非常趣味的文章,紀錄一下過程~XDDDD&lt;/p&gt;
-&lt;p&gt;1.確認安裝好基本 Python 開發環境，以及 pip Python 套件管理工具。&lt;/p&gt;
-&lt;hr&gt;
-&lt;p&gt;2.從 Windows 開始選單中，打開「Windows 系統」中的「命令提示字元」。&lt;/p&gt;</description></item></channel></rss>
+&lt;p&gt;1.確認安裝好基本 Python 開發環境，以及 pip Python 套件管理工具。&lt;/p&gt;</description></item></channel></rss>
