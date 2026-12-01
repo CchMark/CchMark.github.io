@@ -18,7 +18,7 @@
         </div>
 
         <div class="read-more-link">
-          <a href="{{ .Permalink }}">Read More</a>
+          <a href="{{ .Permalink }}" aria-label="閱讀《{{ .Title }}》">Read More<span class="sr-only">：{{ .Title }}</span></a>
         </div>
       </article>
     {{- end }}

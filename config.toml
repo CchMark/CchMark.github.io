@@ -14,7 +14,7 @@ ignoreErrors = ["error-remote-getjson"]
 
 # 效能優化設定
 enableGitInfo = false
-enableRobotsTXT = true
+enableRobotsTXT = false
 canonifyURLs = true
 relativeURLs = false
 

@@ -20,7 +20,7 @@ if not "!NEW_PATH!"=="" (
 endlocal & set "PATH=%PATH%"
 
 echo 1. Checking CSS files...
-for %%f in (static\css\*.css) do (
+for %%f in (assets\css\*.css static\css\*.css) do (
     echo Checking: %%f
     findstr /i "error invalid unexpected" "%%f" >nul 2>&1
     if %errorlevel% equ 0 (

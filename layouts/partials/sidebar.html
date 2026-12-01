@@ -4,14 +4,23 @@
       {{ with .Site.Params.gravatar }}
       <div class="author-image">
         <a href="{{ $.Site.BaseURL }}">
-          <img src="https://www.gravatar.com/avatar/{{md5 .}}?s=200&d=mp" class="img-circle img-headshot center" alt="Gravatar" loading="lazy">
+          <img src="https://www.gravatar.com/avatar/{{md5 .}}?s=200&d=mp" class="img-circle img-headshot center" alt="Gravatar" width="200" height="200" fetchpriority="high" decoding="async">
         </a>
       </div>
       {{ else }}
         {{ with .Site.Params.profilePicture }}
         <div class="author-image">
-          <a href="{{ $.Site.BaseURL }}">
-            <img src="{{ . | relURL }}" class="img-circle img-headshot center" alt="Profile Picture" loading="lazy">
+          <a href="{{ $.Site.BaseURL }}" aria-label="{{ $.Site.Title }} Home">
+            {{ with resources.Get . }}
+              {{ $webp := .Resize "360x webp q82" }}
+              {{ $jpg := .Resize "360x jpg q82" }}
+              <picture>
+                <source srcset="{{ $webp.RelPermalink }}" type="image/webp">
+                <img src="{{ $jpg.RelPermalink }}" class="img-circle img-headshot center" alt="Profile Picture" width="{{ $jpg.Width }}" height="{{ $jpg.Height }}" fetchpriority="high" decoding="async">
+              </picture>
+            {{ else }}
+              <img src="{{ . | relURL }}" class="img-circle img-headshot center" alt="Profile Picture" width="360" height="360" fetchpriority="high" decoding="async">
+            {{ end }}
           </a>
         </div>
         {{ end }}
@@ -39,8 +48,8 @@
 
     <section class="social-icons">
       {{ range $item := .Site.Params.socialIcons }}
-      <a href="{{ $item.url }}" rel="me noopener noreferrer" title="{{ $item.title }}" target="_blank">
-        <span class="icon icon-email" aria-label="{{ $item.title }}"></span>
+      <a href="{{ $item.url }}" rel="me noopener noreferrer" title="{{ $item.title }}" aria-label="{{ $item.title }}" target="_blank">
+        <span class="icon icon-email" aria-hidden="true"></span>
       </a>
       {{ end }}
     </section>
@@ -49,5 +58,5 @@
 
 <!-- Sidebar Toggle Button (Placed outside <aside> to remain fixed on screen during transform) -->
 <button id="sidebar-toggle" class="sidebar-toggle" aria-label="Toggle Sidebar" title="收起側邊欄">
-  <span class="toggle-icon">‹</span>
+  <span class="toggle-icon" aria-hidden="true">‹</span>
 </button>

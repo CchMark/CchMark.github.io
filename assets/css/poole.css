@@ -152,7 +152,7 @@ pre,
   font-family: Menlo, Monaco, "Courier New", monospace;
 }
 code {
-  color: #e83e8c;
+  color: #b81d66;
   white-space: pre;
 }
 pre {
@@ -199,7 +199,7 @@ pre code {
 blockquote {
   padding: .5rem 1rem;
   margin: .8rem 0;
-  color: #7a7a7a;
+  color: #595959;
   border-left: .25rem solid #e5e5e5;
 }
 blockquote p:last-child {
@@ -340,7 +340,7 @@ tbody tr:nth-child(odd) th {
   display: block;
   font-size: 1.0rem;
   margin-bottom: 1rem;
-  color: #757575;
+  color: #595959;
 }
 
 .posts .post-date {

@@ -15,6 +15,13 @@
     return;
   }
 
+  // 1.5 啟用非阻斷載入的外部樣式表（如 Google Fonts）
+  function enableAsyncStylesheets() {
+    document.querySelectorAll('link[data-async-css]').forEach(function(link) {
+      link.media = 'all';
+    });
+  }
+
   // 2. 側邊欄收合切換
   function initSidebarToggle() {
     const toggleBtn = document.getElementById('sidebar-toggle');
@@ -59,7 +66,7 @@
     counter.textContent = '';
     counter.appendChild(document.createTextNode(' \u00b7 本次訪問第 '));
     const countSpan = document.createElement('span');
-    countSpan.style.color = '#007cba';
+    countSpan.className = 'visit-count-number';
     countSpan.textContent = visitCount.toString();
     counter.appendChild(countSpan);
     counter.appendChild(document.createTextNode(' 次'));
@@ -137,6 +144,7 @@
   }
 
   function initAll() {
+    enableAsyncStylesheets();
     initSidebarToggle();
     initPrivacyCounter();
     initPayToggle();

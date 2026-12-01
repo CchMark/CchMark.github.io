@@ -18,19 +18,28 @@
 
   {{ partial "seo.html" . }}
 
-  <!-- 預載入關鍵 DNS - 只保留必要的 -->
-  <link rel="dns-prefetch" href="//fonts.googleapis.com">
+  <!-- 預載入 LCP 頭像圖片（WebP 優化版） -->
+  {{ with .Site.Params.profilePicture -}}
+    {{ with resources.Get . -}}
+      {{ $avatarWebp := .Resize "360x webp q82" -}}
+      <link rel="preload" as="image" href="{{ $avatarWebp.RelPermalink }}" type="image/webp" fetchpriority="high">
+    {{- end }}
+  {{- end }}
+
+  <!-- 預載入字體 DNS -->
   <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-  <!-- 關鍵 CSS - 內聯載入以減少 TTFB -->
-  {{ partial "critical-css.html" . }}
-
-  <!-- 非關鍵 CSS - 使用標準 stylesheet 載入（避免 inline onload 違反嚴格 CSP） -->
-  <link rel="stylesheet" href="{{ `css/poole.css` | relURL }}">
-  <link rel="stylesheet" href="{{ `css/hyde.css` | relURL }}">
-  <link rel="stylesheet" href="{{ `css/responsive-images.css` | relURL }}">
-  <link rel="stylesheet" href="{{ `css/heading-fix.css` | relURL }}">
-  <link rel="stylesheet" href="{{ `css/local-icons.css` | relURL }}">
+  <!-- Hugo Pipes 合併並壓縮所有站內 CSS，內聯載入以完全消除阻斷算繪請求與版面偏移 (CLS) -->
+  {{- $cssFiles := slice
+    (resources.Get "css/poole.css")
+    (resources.Get "css/hyde.css")
+    (resources.Get "css/responsive-images.css")
+    (resources.Get "css/heading-fix.css")
+    (resources.Get "css/local-icons.css")
+  -}}
+  {{- $bundledCss := $cssFiles | resources.Concat "css/bundle.css" | minify -}}
+  <style>{{ $bundledCss.Content | safeCSS }}</style>
 
   <link type="text/css"
         rel="stylesheet"
@@ -43,8 +52,11 @@
   <link rel="stylesheet" href="{{ . | relURL }}">
   {{- end}}
 
-  <!-- Google Fonts - 優化載入，使用 font-display -->
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;700&family=Roboto:wght@400;700&display=swap">
+  <!-- Google Fonts - 非阻斷載入（由外部 site-init.js 切換為 all，符合嚴格 CSP） -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;700&family=Roboto:wght@400;700&display=swap" media="print" data-async-css>
+  <noscript>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;700&family=Roboto:wght@400;700&display=swap">
+  </noscript>
 
   <link rel="apple-touch-icon-precomposed"
         sizes="144x144"

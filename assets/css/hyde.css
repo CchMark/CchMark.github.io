@@ -46,30 +46,30 @@ body {
   --border-color: #e0e0e0;
   --shadow-light: rgba(0,0,0,0.08);
   --shadow-medium: rgba(0,0,0,0.06);
-  --post-date-color: #888;
+  --post-date-color: #595959;
 }
 
 /* 手動深色模式 */
 [data-theme="dark"] {
   --bg-color: #1a1a1a;
-  --text-color: #e0e0e0;
+  --text-color: #e5e7eb;
   --content-bg: #1e1e1e;
   --border-color: #333333;
   --shadow-light: rgba(0,0,0,0.15);
   --shadow-medium: rgba(0,0,0,0.1);
-  --post-date-color: #b0b0b0;
+  --post-date-color: #cbd5e1;
 }
 
 /* 自動深色模式（當沒有手動設定時） */
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme]) {
+  :root:not([data-theme="light"]) {
     --bg-color: #1a1a1a;
-    --text-color: #e0e0e0;
+    --text-color: #e5e7eb;
     --content-bg: #1e1e1e;
     --border-color: #333333;
     --shadow-light: rgba(0,0,0,0.15);
     --shadow-medium: rgba(0,0,0,0.1);
-    --post-date-color: #b0b0b0;
+    --post-date-color: #cbd5e1;
   }
 }
 
@@ -752,7 +752,7 @@ figcaption {
   --sidebar-bg: linear-gradient(180deg, #f0f6f5 0%, #e2ecea 100%);
   --sidebar-text: #3a5659;
   --sidebar-title: #1b3032;
-  --sidebar-subtitle: #567478;
+  --sidebar-subtitle: #3b565a;
   --sidebar-border-right: rgba(73, 117, 122, 0.1);
   --sidebar-shadow: 4px 0 24px rgba(73, 117, 122, 0.08);
   
@@ -787,7 +787,7 @@ figcaption {
   --sidebar-bg: linear-gradient(180deg, #162a2c 0%, #0c1516 100%);
   --sidebar-text: rgba(255, 255, 255, 0.75);
   --sidebar-title: #ffffff;
-  --sidebar-subtitle: rgba(255, 255, 255, 0.6);
+  --sidebar-subtitle: rgba(255, 255, 255, 0.78);
   --sidebar-border-right: rgba(255, 255, 255, 0.05);
   --sidebar-shadow: 4px 0 24px rgba(0, 0, 0, 0.25);
   
@@ -1132,5 +1132,120 @@ tbody tr:nth-child(even) th {
   :root:not([data-theme="light"]) tbody tr:nth-child(even) th {
     background-color: #141414 !important;
     color: var(--text-color) !important;
+  }
+}
+
+/* ==========================================================================
+   10. Accessibility (WCAG AA Contrast >= 4.5:1) & Screen Reader Utilities
+   ========================================================================== */
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.visit-count-number {
+  color: #005f8d;
+  font-weight: 600;
+}
+
+.pagination li.disabled a {
+  color: #595959;
+}
+
+[data-theme="dark"] h1,
+[data-theme="dark"] h2,
+[data-theme="dark"] h3,
+[data-theme="dark"] h4,
+[data-theme="dark"] h5,
+[data-theme="dark"] h6,
+[data-theme="dark"] strong {
+  color: #f3f4f6;
+}
+
+[data-theme="dark"] .page-title,
+[data-theme="dark"] .post-title,
+[data-theme="dark"] .post-title a,
+[data-theme="dark"] .content a,
+[data-theme="dark"] footer a,
+[data-theme="dark"] .tagline {
+  color: #5eead4;
+}
+
+[data-theme="dark"] .read-more-link a {
+  color: #f3f4f6;
+}
+
+[data-theme="dark"] code {
+  color: #f472b6;
+}
+
+[data-theme="dark"] pre code {
+  color: inherit;
+}
+
+[data-theme="dark"] blockquote {
+  color: #cbd5e1;
+  border-left-color: #4b5563;
+}
+
+[data-theme="dark"] .visit-count-number {
+  color: #38bdf8;
+}
+
+[data-theme="dark"] .pagination li.disabled a {
+  color: #9ca3af;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) h1,
+  :root:not([data-theme="light"]) h2,
+  :root:not([data-theme="light"]) h3,
+  :root:not([data-theme="light"]) h4,
+  :root:not([data-theme="light"]) h5,
+  :root:not([data-theme="light"]) h6,
+  :root:not([data-theme="light"]) strong {
+    color: #f3f4f6;
+  }
+
+  :root:not([data-theme="light"]) .page-title,
+  :root:not([data-theme="light"]) .post-title,
+  :root:not([data-theme="light"]) .post-title a,
+  :root:not([data-theme="light"]) .content a,
+  :root:not([data-theme="light"]) footer a,
+  :root:not([data-theme="light"]) .tagline {
+    color: #5eead4;
+  }
+
+  :root:not([data-theme="light"]) .read-more-link a {
+    color: #f3f4f6;
+  }
+
+  :root:not([data-theme="light"]) code {
+    color: #f472b6;
+  }
+
+  :root:not([data-theme="light"]) pre code {
+    color: inherit;
+  }
+
+  :root:not([data-theme="light"]) blockquote {
+    color: #cbd5e1;
+    border-left-color: #4b5563;
+  }
+
+  :root:not([data-theme="light"]) .visit-count-number {
+    color: #38bdf8;
+  }
+
+  :root:not([data-theme="light"]) .pagination li.disabled a {
+    color: #9ca3af;
   }
 }
