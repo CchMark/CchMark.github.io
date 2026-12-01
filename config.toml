@@ -4,8 +4,9 @@ baseURL = "https://cchmark.github.io"
 title = "The Mark Chang Life"
 # 預設語系
 DefaultContentLanguage = "en"
+hasCJKLanguage = true
 enableInlineShortcodes = true
-summarylength = 10
+summaryLength = 40
 enableEmoji = true
 ignoreErrors = ["error-remote-getjson"]
 

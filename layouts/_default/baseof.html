@@ -18,10 +18,6 @@
 
   {{ partial "seo.html" . }}
 
-  <!-- 預載入字體 DNS -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
   <!-- Hugo Pipes 合併並壓縮所有站內 CSS（含列印樣式），內聯載入以完全消除阻斷算繪請求 -->
   {{- $cssFiles := slice
     (resources.Get "css/poole.css")
@@ -38,12 +34,6 @@
   {{ range $.Site.Params.customCss -}}
   <link rel="stylesheet" href="{{ . | relURL }}">
   {{- end}}
-
-  <!-- Google Fonts - 非阻斷載入（display=optional 避免版面偏移 CLS，符合嚴格 CSP） -->
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;700&family=Roboto:wght@400;700&display=optional" media="print" data-async-css>
-  <noscript>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;700&family=Roboto:wght@400;700&display=optional">
-  </noscript>
 
   <link rel="apple-touch-icon-precomposed"
         sizes="144x144"

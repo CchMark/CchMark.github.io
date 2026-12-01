@@ -14,7 +14,7 @@
         </div>
 
         <div>
-          {{ .Summary }}
+          <p>{{ .Summary | plainify | truncate 120 }}</p>
         </div>
 
         <div class="read-more-link">

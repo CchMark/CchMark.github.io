@@ -12,8 +12,8 @@
         <div class="author-image">
           <a href="{{ $.Site.BaseURL }}" aria-label="{{ $.Site.Title }} Home">
             {{ with resources.Get . }}
-              {{ $webp := .Resize "240x webp q60" }}
-              {{ $jpg := .Resize "240x jpg q65" }}
+              {{ $webp := .Resize "192x webp q50" }}
+              {{ $jpg := .Resize "192x jpg q60" }}
               <picture>
                 <source srcset="data:image/webp;base64,{{ $webp.Content | base64Encode }}" type="image/webp">
                 <img src="{{ $jpg.RelPermalink }}" class="img-circle img-headshot center" alt="Profile Picture" width="{{ $jpg.Width }}" height="{{ $jpg.Height }}" fetchpriority="high" decoding="async">
