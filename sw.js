@@ -1,11 +1,10 @@
-// Service Worker - 快取與效能優化 v4.0
-const CACHE_NAME = 'the-mark-chang-life-v4';
-const RUNTIME_CACHE = 'runtime-cache-v4';
+// Service Worker - 快取與效能優化 v5.0
+const CACHE_NAME = 'the-mark-chang-life-v5';
+const RUNTIME_CACHE = 'runtime-cache-v5';
 
 // 預快取資源清單
 const urlsToCache = [
   '/',
-  '/css/responsive-images.css',
   '/js/site-init.js',
   '/js/performance.js',
   '/favicon.png',
